@@ -1,3 +1,4 @@
+
 name: Compress and Publish TF2 Assets
 
 on:
@@ -15,14 +16,17 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # Checkout repository
       - name: Check out repository
         uses: actions/checkout@v6
 
-      # Find all server folders
+      # Find all servers
       - name: Find servers
         id: servers
         run: |
-          SERVERS=$(find servers -mindepth 1 -maxdepth 1 -type d -printf '%f\n' | sort)
+          SERVERS=$(find servers -mindepth 2 -maxdepth 2 \
+            -type d -name uncompressed \
+            -printf '%h\n' | sort)
 
           echo "$SERVERS"
 
@@ -32,36 +36,43 @@ jobs:
             echo "EOF"
           } >> "$GITHUB_OUTPUT"
 
-      # Install ZIP
-      - name: Install ZIP
+      # Install dependencies
+      - name: Install ZIP and rsync
         run: |
           sudo apt-get update
-          sudo apt-get install -y zip
+          sudo apt-get install -y zip rsync
 
-      # Package and publish uncompressed files first
+      # Create ZIPs from original files and publish releases
       - name: Package and release servers
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           SERVERS: ${{ steps.servers.outputs.servers }}
         run: |
           if [ -z "$SERVERS" ]; then
-            echo "No server directories found!"
+            echo "No server folders found!"
             exit 1
           fi
 
-          while IFS= read -r NAME; do
-            [ -z "$NAME" ] && continue
+          while IFS= read -r SERVER; do
+            [ -z "$SERVER" ] && continue
 
+            NAME=$(basename "$SERVER")
             TAG="${NAME}-assets"
 
-            echo "Packaging $NAME..."
+            echo "Packaging original files for $NAME..."
 
-            (cd "servers/$NAME" && zip -r -q "$GITHUB_WORKSPACE/$NAME.zip" .)
+            ZIP="$GITHUB_WORKSPACE/$NAME.zip"
+            rm -f "$ZIP"
+
+            (
+              cd "$SERVER/uncompressed"
+              zip -r -q "$ZIP" .
+            )
 
             if gh release view "$TAG" >/dev/null 2>&1; then
-              gh release upload "$TAG" "$NAME.zip" --clobber
+              gh release upload "$TAG" "$ZIP" --clobber
             else
-              gh release create "$TAG" "$NAME.zip" \
+              gh release create "$TAG" "$ZIP" \
                 --title "$NAME assets" \
                 --notes "Uncompressed TF2 assets for server $NAME." \
                 --latest=false
@@ -69,17 +80,46 @@ jobs:
 
           done <<< "$SERVERS"
 
-      # Compress files for FastDL
-      - name: Compress large assets
+      # Synchronize original files into compressed folders
+      - name: Prepare compressed folders
+        env:
+          SERVERS: ${{ steps.servers.outputs.servers }}
         run: |
-          find servers -type f -size +1M \
-            ! -name '*.bz2' \
-            ! -name '*.ogg' \
-            ! -name '*.mp3' \
-            ! -name '*.vmt' \
-            -exec bzip2 -f {} \;
+          while IFS= read -r SERVER; do
+            [ -z "$SERVER" ] && continue
 
-      # Commit compressed assets
+            echo "Preparing $SERVER..."
+
+            mkdir -p "$SERVER/compressed"
+
+            rsync -a --delete \
+              "$SERVER/uncompressed/" \
+              "$SERVER/compressed/"
+
+          done <<< "$SERVERS"
+
+      # Compress files larger than 1 MB
+      - name: Compress large assets
+        env:
+          SERVERS: ${{ steps.servers.outputs.servers }}
+        run: |
+          while IFS= read -r SERVER; do
+            [ -z "$SERVER" ] && continue
+
+            echo "Compressing $SERVER..."
+
+            find "$SERVER/compressed" \
+              -type f \
+              -size +1M \
+              ! -name '*.bz2' \
+              ! -name '*.ogg' \
+              ! -name '*.mp3' \
+              ! -name '*.vmt' \
+              -exec bzip2 -f {} \;
+
+          done <<< "$SERVERS"
+
+      # Commit compressed files
       - name: Commit compressed assets
         run: |
           git config user.name "github-actions[bot]"
@@ -90,6 +130,6 @@ jobs:
           if git diff --cached --quiet HEAD --; then
             echo "No changes to commit."
           else
-            git commit -m "Compress large assets"
+            git commit -m "Update compressed FastDL assets"
             git push origin HEAD:main
           fi
