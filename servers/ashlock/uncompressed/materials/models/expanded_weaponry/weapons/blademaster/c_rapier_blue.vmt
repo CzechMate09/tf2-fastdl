@@ -1,7 +1,7 @@
 "VertexLitGeneric"
 {
 	"$basetexture"	"models\expanded_weaponry\weapons\blademaster\c_rapier_blue"
-	"$bumpmap" "models\expanded_weaponry\weapons\blademaster\c_rapier_normal"
+	//"$bumpmap" "models\expanded_weaponry\weapons\blademaster\c_rapier_normal"
 	"$phongexponenttexture" "models\expanded_weaponry\weapons\blademaster\c_rapier_exp"
 	
 	"$phong" "1"
