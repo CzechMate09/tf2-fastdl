@@ -1,0 +1,5 @@
+"UnlitGeneric"
+{
+	"$baseTexture" "models/expanded_weaponry/icons/deputy/deputy.vtf"
+	"$alphatest" "1"
+}

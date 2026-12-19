@@ -18,10 +18,74 @@
 	"360?$color2" "[ 0.9 0.8 0.8 ]"
 
 
-	"$glowcolor" "1"
+	// "$glowcolor" "1"
 
 	// Cloaking
 	"$cloakPassEnabled" "1"
+// start of glow setup
+	"$defaultalpha" "255"
+	"$alpha" 		"255"
+	"$glowcolor"	"[1 1 1]"
+
+	"$state_0"	"0"
+	"$state_1"	"1"
+	"$state_2"	"2"
+	"$state_3"	"3"
+	"$state_4"	"4"
+	"$state_5"	"5"
+	"$state_6"	"6"
+	"$state_7"	"7"
+	"$state_8"	"8"
+	"$state_9"	"9"
+	"$state_10"	"10"
+	"$state_11"	"11"
+	"$state_12"	"12"
+	"$state_13"	"13"
+	"$state_14"	"14"
+	"$state_15"	"15"
+	"$state_16"	"16"
+	"$state_17"	"17"
+	"$state_18"	"18"
+	"$state_19"	"19"
+	"$state_20"	"20"
+	"$state_21"	"21"
+	"$state_22"	"22"
+	"$state_23"	"23"
+	"$state_24"	"24"
+	"$state_25"	"25"
+	"$state_26"	"26"
+	"$state_27"	"27"
+
+	"$glow_default"		"[1 1 1]"
+	"$glow_red_crit"	"[80 8 5]"
+	"$glow_blue_crit"	"[5 20 80]"
+	"$glow_hype"		"[50 2 48]"
+	"$glow_red_buff"	"[226 150 62]"
+	"$glow_blue_buff"	"[29 202 135]"
+	"$glow_6"			"[1 1 1]"
+	"$glow_7"			"[8 1 1]"
+	"$glow_8"			"[16 1.6 1]"
+	"$glow_9"			"[24 2.4 1.5]"
+	"$glow_10"			"[32 3.2 2]"
+	"$glow_11"			"[40 4 2.5]"
+	"$glow_12"			"[48 4.8 3]"
+	"$glow_13"			"[56 5.6 3.5]"
+	"$glow_14"			"[64 6.4 4]"
+	"$glow_15"			"[72 7.2 4.5]"
+	"$glow_16"			"[80 8 5]"
+	"$glow_17"			"[1 1 1]"
+	"$glow_18"			"[1 2 8]"
+	"$glow_19"			"[1 4 16]"
+	"$glow_20"			"[1.5 6 24]"
+	"$glow_21"			"[2 8 32]"
+	"$glow_22"			"[2.5 10 40]"
+	"$glow_23"			"[3 12 48]"
+	"$glow_24"			"[3.5 14 56]"
+	"$glow_25"			"[4 16 64]"
+	"$glow_26"			"[4.5 18 72]"
+	"$glow_27"			"[5 20 80]"
+	"$pick"				"[1 1 1]"
+// end of glow setup
 	"Proxies"
 	{
 		"vm_invis"
@@ -41,5 +105,259 @@
 			"srcVar1"  "$glowcolor"
 			"resultVar" "$color2"
 		}
+// start of glow setup
+		"Alpha"
+		{
+		}
+		"Equals"
+		{
+			"srcVar1"		"$glow_default"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_27"
+			"greaterVar"	"$glow_default"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_27"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_26"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_26"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_25"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_25"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_24"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_24"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_23"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_23"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_22"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_22"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_21"
+			"srcVar1"		"$alpha"
+			"greaterVar"	"$pick"
+			"srcVar2"		"$state_21"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_20"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_20"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_19"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_19"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_18"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_18"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_17"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_17"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_16"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_16"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_15"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_15"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_14"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_14"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_13"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_13"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_12"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_12"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_11"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_11"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_10"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_10"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_9"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_9"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_8"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_8"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_7"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_7"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_6"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_6"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_blue_buff"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_5"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_red_buff"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_4"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_hype"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_3"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_blue_crit"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_2"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_red_crit"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_1"
+			"resultVar"		"$pick"
+		}
+		"LessOrEqual"
+		{
+			"lessEqualVar"	"$glow_default"
+			"greaterVar"	"$pick"
+			"srcVar1"		"$alpha"
+			"srcVar2"		"$state_0"
+			"resultVar"		"$pick"
+		}
+		"Equals"
+		{
+			"srcVar1"		"$pick"
+			"resultVar"		"$glowcolor"
+		}
+		"Equals"
+		{
+			"srcVar1"		"$glowcolor"
+			"resultVar"		"$color2"
+		}
+		"Equals"
+		{
+			"srcVar1"		"$glowcolor"
+			"resultVar"		"$selfillumtint"
+		}
+		"Equals"
+		{
+			"srcVar1"		"$defaultalpha"
+			"resultVar"		"$alpha"
+		}
+// end of glow setup
 	}
 }
